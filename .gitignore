@@ -25,3 +25,26 @@ scratch/
 
 # Agent worktrees and local session state
 .claude/
+
+# agent-framework baseline
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+venv/
+vendor/
+dist/
+build/
+out/
+coverage/
+.next/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp
