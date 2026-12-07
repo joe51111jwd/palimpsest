@@ -45,6 +45,11 @@ Point the next agent at anything still open in `CHAT.md`. Keep this list short a
 - Open threads: see the Open threads index in `CHAT.md` (or `none`)
 - <!-- FILL: M-NNNN to @agent: one-line summary. Delete this line if none. -->
 
+## Recent conversations
+The latest chats with James, newest first (3 at most). The full index is `CONVERSATIONS.md`.
+
+- none yet. Write the first entry in `docs/conversations/` when James next talks to you.
+
 ## Open questions
 <!-- FILL: things only the human can answer. Each with who needs to answer and what is blocked on it. Also list any unresolved conflict with the brief. -->
 - [ ] <!-- FILL -->

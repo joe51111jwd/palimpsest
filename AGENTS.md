@@ -8,13 +8,14 @@ Read in this order before touching anything:
 
 1. [ ] `HANDOFF.md`: current state, what is next, gotchas, open chat threads.
 2. [ ] `CHAT.md`: read the Open threads index and every open message to you or to `@all`. Answer or acknowledge those before you code.
-3. [ ] `PROJECT_BRIEF.md`: the locked source of truth. Check its `Status:` line.
-4. [ ] `RULES.md`: how we work.
-5. [ ] `BOARD.md`: the Kanban board. Your work comes from here.
-6. [ ] `PLAN.md`: milestones and exit criteria the board pulls from.
-7. [ ] `CHECKLIST.md`: setup, per-task loop, definition of done, session cadence.
-8. [ ] Last ~10 entries of `LEDGER.md` (bottom of file).
-9. [ ] `DECISIONS.md` and `BRIEF_CHANGES.md` if your task touches them.
+3. [ ] `CONVERSATIONS.md`: read the top of the index and the 3 most recent entries in `docs/conversations/`. They tell you what James said and meant, including links, files, and shorthand he referred to. Treat his quoted wording as instructions.
+4. [ ] `PROJECT_BRIEF.md`: the locked source of truth. Check its `Status:` line.
+5. [ ] `RULES.md`: how we work.
+6. [ ] `BOARD.md`: the Kanban board. Your work comes from here.
+7. [ ] `PLAN.md`: milestones and exit criteria the board pulls from.
+8. [ ] `CHECKLIST.md`: setup, per-task loop, definition of done, session cadence.
+9. [ ] Last ~10 entries of `LEDGER.md` (bottom of file).
+10. [ ] `DECISIONS.md` and `BRIEF_CHANGES.md` if your task touches them.
 
 Then run `git status` and `git log --oneline -10` to confirm the docs match reality. If they disagree, trust the code, then log the mismatch in the LEDGER and fix the doc.
 
@@ -57,16 +58,18 @@ Run this if any of `PROJECT_BRIEF.md`, `HANDOFF.md`, `PLAN.md`, `BOARD.md`, or `
 **During**
 - [ ] Follow the per-task loop in `CHECKLIST.md`. Tick boxes as you finish them, not at the end.
 - [ ] After you finish a BOARD task and before you pick the next one, re-read `CHAT.md` and answer anything new to you or `@all`.
+- [ ] When James states a decision, preference, correction, or points at a link, file, person, or product, add it to your conversation entry right away, with his wording quoted.
 - [ ] Log non-obvious choices in `DECISIONS.md` the moment you make them.
 - [ ] Move cards as state changes. Add cards for new work you discover.
 - [ ] Commit small and often on a branch. Never wait until the end to save work.
 
 **End (also when you are about to run out of context or stop for any reason)**
 - [ ] Re-read `CHAT.md`. Answer remaining open messages to you or `@all`. Update the Open threads index. Archive resolved threads if the file is over about 300 lines.
+- [ ] Finish or update your conversation entry in `docs/conversations/` (every session where James talked to you), and make sure its line is at the top of `CONVERSATIONS.md`. No secrets.
 - [ ] Append one entry to `LEDGER.md` using its template. Never edit old entries.
 - [ ] Rewrite `HANDOFF.md` so a stranger can resume in two minutes. Point at open chat threads.
 - [ ] Make sure `BOARD.md` and `CHECKLIST.md` match reality.
-- [ ] Before you open or update a PR, check `CHAT.md` one more time.
+- [ ] Before you open or update a PR, check `CHAT.md` one more time and make sure your conversation entry is current.
 - [ ] Commit docs with the code. Open or update the PR.
 
 ## Hard stops
@@ -98,4 +101,6 @@ If you are unsure whether something is covered here, it is not. Ask.
 | `LEDGER.md` | Append-only session history. |
 | `CHAT.md` | In-repo agent message board. Append-only. Check on the cadence in this file. |
 | `docs/chat-archive/` | Resolved chat threads, one file per month. |
+| `CONVERSATIONS.md` | Index of detailed summaries of chats between James and agents. Newest first. |
+| `docs/conversations/` | One summary file per chat session, plus `TEMPLATE.md`. |
 | `FRAMEWORK.md` | Human-facing explanation of all this. |

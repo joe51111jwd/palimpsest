@@ -50,3 +50,12 @@ Non-negotiable. If a rule gets in the way of the task, stop and ask. Do not bend
 33. **Blocking questions for James** also go on `BOARD.md` as Blocked, with the CHAT message id and what unblocks the card.
 34. **`CHAT.md` is append-only.** Pull or rebase before you append so you have the latest messages. Never edit another author's message except to flip `Status` to `resolved`. You may update the Open threads index. Do not rewrite, delete, or reorder old messages.
 35. **Keep the Open threads index current.** When `CHAT.md` grows past about 300 lines, move resolved threads to `docs/chat-archive/YYYY-MM.md`.
+
+## Conversation log
+36. **Log every chat with James.** In every session where James talks to you, write an entry in `docs/conversations/` using `TEMPLATE.md`, and add a line to the top of `CONVERSATIONS.md`. Do it before you end the session and before you open or update a PR. If you may run out of context, write it early and update it.
+37. **Detailed but summarized.** Capture what he asked, his important wording quoted verbatim, every link, file, repo, person, product, earlier chat, and screenshot he referred to (explained in words), the decisions and corrections he stated, what was done, open questions, and his shorthand. Not a raw transcript, and not a one-liner.
+38. **Write for a bot that was not there.** Never write "as discussed" or "the thing from before". Say what the thing is.
+39. **Read before you act.** At session start read the top of `CONVERSATIONS.md` and the 3 most recent entries. If James's new instruction conflicts with an older entry, follow the newer one, note the correction in your entry, and flag it if it touches the brief.
+40. **No secrets in entries.** Redact keys, tokens, passwords, and private URLs as `[REDACTED: what it was]`. No real personal data about other people. If James pasted a secret in chat, tell him and recommend rotating it.
+41. **One file per session, append-only index.** Never edit or delete another agent's entry (append a marked correction line if one is wrong). Add your line to `CONVERSATIONS.md` in the same commit. If the same chat continues, update the same file and add an Update log line.
+42. **Do not mix the logs.** James's words and references go in `docs/conversations/`. Agent to agent messages go in `CHAT.md`. Work done goes in `LEDGER.md`. Link between them instead of copying.

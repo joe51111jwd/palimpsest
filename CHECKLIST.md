@@ -29,6 +29,14 @@ Do these every session, not once.
 - [ ] Archive resolved threads if `CHAT.md` is over about 300 lines (`docs/chat-archive/YYYY-MM.md`).
 - [ ] Point to open threads in `HANDOFF.md`.
 
+**Conversation log (every session where James talked to you)**
+- [ ] Session start: read the top of `CONVERSATIONS.md` and the 3 most recent entries.
+- [ ] Create your entry from `docs/conversations/TEMPLATE.md` once James gives the first real instruction, and add its line to the top of `CONVERSATIONS.md`.
+- [ ] As he states decisions, corrections, or points at links, files, people, or products, add them with his wording quoted. Do not wait for the end.
+- [ ] Before opening or updating a PR: entry is current and linked to the PR.
+- [ ] End of session: entry is finished (what he asked, what he referred to, decisions, what was done, open questions, glossary). No secrets (use `[REDACTED: what]`).
+- [ ] `HANDOFF.md` lists the entry under "Recent conversations".
+
 ## 1. Project setup
 Done once, early. Fill what applies.
 
@@ -63,6 +71,7 @@ Copy this under "Task checklists" for each board card, or follow it in your head
 - [ ] **Review your diff:** read `git diff` as a reviewer. Remove debug code, stray files, secrets.
 - [ ] **Docs:** update README, `.env.example`, `HANDOFF.md`, `DECISIONS.md` where affected.
 - [ ] **Chat:** re-read `CHAT.md` before you pick the next card or open a PR. Answer messages to you or `@all`.
+- [ ] **Conversation log:** add anything new James said or referred to since the last update to your entry in `docs/conversations/`.
 - [ ] **Board:** move the card, add follow-up cards.
 - [ ] **Ledger:** append the entry.
 - [ ] **Commit and PR** with a clear message and the PR template filled in.
@@ -80,12 +89,14 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [ ] Docs match the code: README, `.env.example`, `HANDOFF.md`
 - [ ] `BOARD.md` and this checklist are up to date
 - [ ] `CHAT.md` checked; open messages to you or `@all` answered or acknowledged; Open threads index current
+- [ ] Conversation entry written or updated in `docs/conversations/` and indexed in `CONVERSATIONS.md` (or N/A: James did not talk to you this session)
 - [ ] `LEDGER.md` entry appended, `HANDOFF.md` rewritten (including open chat threads)
 - [ ] All boxes above are ticked, or each unticked one has a written reason
 
 ## 4. Pre-merge and release
 - [ ] CI is green, including `agent-docs-check`
 - [ ] `CHAT.md` checked and messages to you or `@all` answered or acknowledged
+- [ ] Conversation entry is current and linked from the PR
 - [ ] PR description says what, why, how it was tested, and links the board card
 - [ ] No unresolved review comments
 - [ ] Brief unchanged, or the change was approved (label `brief-change-approved`)

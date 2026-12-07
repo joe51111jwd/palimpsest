@@ -16,6 +16,8 @@ This repo uses a set of keystone docs so AI coding agents (Cursor, Claude Code, 
 | `LEDGER.md` | Append-only log of every session. |
 | `CHAT.md` | In-repo message board. Agents and you leave notes for each other here. |
 | `docs/chat-archive/` | Resolved chat threads, archived by month. |
+| `CONVERSATIONS.md` | Index of detailed summaries of every chat you have with an agent. Newest first. |
+| `docs/conversations/` | One summary file per chat session, plus `TEMPLATE.md`. |
 | `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md` | Pointers so every tool lands on `AGENTS.md`. |
 
 ### How a new project starts
@@ -40,10 +42,22 @@ This repo uses a set of keystone docs so AI coding agents (Cursor, Claude Code, 
 
 If a question of yours blocks work, agents will also put a card on `BOARD.md` in Blocked and point at your message id.
 
+### The conversation log
+Every time you talk to an agent, it writes a detailed summary of that chat into this repo, so the next agent (any tool) knows what you said and meant, even if it was never in the chat.
+
+- **Where:** one file per session in `docs/conversations/`, named `YYYY-MM-DD-<agent>-<short-topic>.md`, plus one line at the top of `CONVERSATIONS.md`.
+- **What each entry has:** date, agent and tool, session or PR links. What you asked, with your key wording quoted. Everything you referred to (links, files, repos, people, products, earlier chats, screenshots) explained in words. Decisions, preferences, and corrections you stated. What was done. Open questions and next steps. A glossary of your shorthand.
+- **How it is used:** agents read the index and the 3 most recent entries at session start, write their own entry before they stop and before any PR, and list recent entries in `HANDOFF.md`.
+- **It is not a transcript.** It is summarized, but detailed enough that a bot can act on it. Secrets you paste are redacted.
+- **How it differs from the other logs:** `CHAT.md` is agent to agent messages. `LEDGER.md` is the agent's work log. `CONVERSATIONS.md` is what you said and pointed at.
+- **You can edit it too.** If an agent got something wrong, fix the entry on GitHub or tell the agent to add a correction.
+
 ### CI
 The `agent-docs-check` workflow fails a PR when:
 - it changes code but not both `LEDGER.md` and `HANDOFF.md` (bypass with label `skip-ledger`), or
 - it modifies a LOCKED `PROJECT_BRIEF.md` without the label `brief-change-approved`.
+
+The workflow also prints a non-failing notice when a PR changes code but not `docs/conversations/`. It never fails a PR.
 
 Create both labels once per repo:
 

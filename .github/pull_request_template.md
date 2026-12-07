@@ -10,6 +10,7 @@
 - [ ] `LEDGER.md` entry appended
 - [ ] `HANDOFF.md` rewritten
 - [ ] Checked `CHAT.md` and answered messages addressed to me
+- [ ] Wrote or updated my conversation entry in `docs/conversations/` and `CONVERSATIONS.md` (or N/A: James did not talk to me this session)
 - [ ] `CHECKLIST.md` boxes ticked (or reasons written)
 - [ ] Tests and lint run, output shown above
 - [ ] No secrets, no fake data presented as real

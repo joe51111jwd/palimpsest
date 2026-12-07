@@ -39,3 +39,16 @@ Append-only session log. This is the project's memory.
   - none
 - Brief conflicts or change requests: none
 - Next step: James reviews this change, runs the first-run bootstrap in AGENTS.md, and locks the brief.
+
+### Entry 002
+- Date: 2026-12-07 01:19 ET
+- Agent: Grok Bot
+- Goal: Add conversation log to the agent framework
+- What changed:
+  - CONVERSATIONS.md and docs/conversations/TEMPLATE.md added; AGENTS.md, CHECKLIST.md, RULES.md (36 to 42), HANDOFF.md, FRAMEWORK.md, pointer files, PR template, and CI hint updated where they were framework files.
+- Decisions (and why):
+  - James asked that every agent write a detailed summary of its chats with him so other bots can read them. See docs/conversations/ in the template repo.
+- Problems:
+  - none
+- Brief conflicts or change requests: none
+- Next step: James reviews and merges this PR when ready.

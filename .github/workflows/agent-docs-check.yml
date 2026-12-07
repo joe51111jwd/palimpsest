@@ -5,6 +5,8 @@ name: agent-docs-check
 #     (escape hatch: label "skip-ledger").
 #  2. PRs that modify PROJECT_BRIEF.md while the base branch has it LOCKED
 #     must carry the label "brief-change-approved".
+#  3. Hint only, never fails: PRs that change code but not docs/conversations/
+#     get a warning annotation asking for a conversation entry.
 
 on:
   pull_request:
@@ -108,3 +110,41 @@ jobs:
 
           echo "::error title=Locked brief modified::PROJECT_BRIEF.md is LOCKED and this PR changes it. Record a Change Request in BRIEF_CHANGES.md, get the human to approve it, then add the 'brief-change-approved' label."
           exit 1
+
+  conversation-hint:
+    name: Conversation entry hint (never fails)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Hint about the conversation log
+        env:
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set +e
+
+          if echo "$LABELS" | grep -q '"skip-ledger"'; then
+            echo "Label 'skip-ledger' present. Skipping conversation hint."
+            exit 0
+          fi
+
+          changed="$(git diff --name-only "$BASE_SHA...$HEAD_SHA")"
+          code="$(echo "$changed" | grep -Ev '(\.mdx?$|^docs/|^LICENSE|^\.gitignore$|^\.gitattributes$|^\.github/)' || true)"
+
+          if [ -z "$code" ]; then
+            echo "No code changes. No conversation entry needed."
+            exit 0
+          fi
+
+          if echo "$changed" | grep -Eq '^docs/conversations/[0-9]{4}-[0-9]{2}-[0-9]{2}-.+\.md$'; then
+            echo "A conversation entry is part of this PR."
+            exit 0
+          fi
+
+          echo "::warning title=No conversation entry::This PR changes code but adds nothing under docs/conversations/. If James talked to an agent while this was built, add an entry (see CONVERSATIONS.md and docs/conversations/TEMPLATE.md). This is only a hint and does not fail the check."
+          exit 0
